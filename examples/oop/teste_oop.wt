@@ -1,0 +1,174 @@
+print("🧪 === TESTE DE ORIENTAÇÃO A OBJETOS ===");
+print("Testando classes, herança, métodos e propriedades");
+print("");
+
+// === CLASSE BÁSICA ===
+class Pessoa {
+    constructor(nome, idade) {
+        this.nome = nome;
+        this.idade = idade;
+        this.energia = 100;
+    }
+    
+    met falar() {
+        return "Olá, eu sou " + this.nome + " e tenho " + this.idade + " anos";
+    }
+    
+    met dormir() {
+        this.energia = 100;
+        return this.nome + " dormiu e recuperou energia";
+    }
+    
+    met cansar() {
+        this.energia = this.energia - 20;
+        if (this.energia < 0) {
+            this.energia = 0;
+        }
+        return this.nome + " está com " + this.energia + " de energia";
+    }
+}
+
+print("✅ Classe Pessoa definida");
+
+// === CRIANDO OBJETOS ===
+let joao = new Pessoa("João", 25);
+let maria = new Pessoa("Maria", 30);
+
+print("✅ Objetos criados:");
+print("- " + joao.falar());
+print("- " + maria.falar());
+print("");
+
+// === TESTANDO MÉTODOS ===
+print("🔧 Testando métodos:");
+print(joao.cansar());
+print(maria.cansar());
+print(joao.dormir());
+print("");
+
+// === HERANÇA ===
+class Estudante extends Pessoa {
+    constructor(nome, idade, curso) {
+        super(nome, idade);
+        this.curso = curso;
+        this.notas = [];
+    }
+    
+    met estudar() {
+        this.energia = this.energia - 10;
+        return this.nome + " está estudando " + this.curso;
+    }
+    
+    met adicionarNota(nota) {
+        this.notas.push(nota);
+        return "Nota " + nota + " adicionada";
+    }
+    
+    met calcularMedia() {
+        if (this.notas.length == 0) {
+            return 0;
+        }
+        
+        let soma = 0;
+        foreach (nota in this.notas) {
+            soma = soma + nota;
+        }
+        
+        return soma / this.notas.length;
+    }
+    
+    met falar() {
+        return super.falar() + " e estudo " + this.curso;
+    }
+}
+
+print("✅ Classe Estudante com herança definida");
+
+// === TESTANDO HERANÇA ===
+let carlos = new Estudante("Carlos", 20, "Programação");
+print("👨‍🎓 Estudante criado:");
+print("- " + carlos.falar());
+print("- " + carlos.estudar());
+print("");
+
+// === TESTANDO NOTAS ===
+print("📚 Sistema de notas:");
+print(carlos.adicionarNota(8.5));
+print(carlos.adicionarNota(9.0));
+print(carlos.adicionarNota(7.5));
+print("Média: " + carlos.calcularMedia());
+print("");
+
+// === CLASSE ABSTRATA ===
+abstract class Veiculo {
+    constructor(marca, modelo) {
+        this.marca = marca;
+        this.modelo = modelo;
+        this.velocidade = 0;
+    }
+    
+    met acelerar() {
+        this.velocidade = this.velocidade + 10;
+        return this.marca + " " + this.modelo + " acelerou para " + this.velocidade + " km/h";
+    }
+    
+    abstract met som();
+}
+
+class Carro extends Veiculo {
+    constructor(marca, modelo, portas) {
+        super(marca, modelo);
+        this.portas = portas;
+    }
+    
+    met som() {
+        return "Vroom vroom!";
+    }
+    
+    met buzinar() {
+        return "Beep beep!";
+    }
+}
+
+print("✅ Classes abstratas definidas");
+
+// === TESTANDO CLASSE ABSTRATA ===
+let civic = new Carro("Honda", "Civic", 4);
+print("🚗 Carro criado:");
+print("- " + civic.acelerar());
+print("- " + civic.som());
+print("- " + civic.buzinar());
+print("");
+
+// === INSTANCEOF ===
+print("🔍 Testando instanceof:");
+print("joao instanceof Pessoa: " + (joao instanceof Pessoa));
+print("carlos instanceof Pessoa: " + (carlos instanceof Pessoa));
+print("carlos instanceof Estudante: " + (carlos instanceof Estudante));
+print("civic instanceof Veiculo: " + (civic instanceof Veiculo));
+print("civic instanceof Carro: " + (civic instanceof Carro));
+print("");
+
+// === PROPRIEDADES ESTÁTICAS ===
+class Contador {
+    static int total = 0;
+    
+    constructor(nome) {
+        this.nome = nome;
+        Contador.total = Contador.total + 1;
+    }
+    
+    static met getTotalObjetos() {
+        return Contador.total;
+    }
+}
+
+let c1 = new Contador("Primeiro");
+let c2 = new Contador("Segundo");
+let c3 = new Contador("Terceiro");
+
+print("🔢 Propriedades estáticas:");
+print("Total de objetos criados: " + Contador.getTotalObjetos());
+print("");
+
+print("🎉 Todos os testes de OOP concluídos com sucesso!");

@@ -1,0 +1,38 @@
+# Teste Avançado de List Comprehensions
+print("=== TESTE AVANÇADO DE LIST COMPREHENSIONS ===");
+
+# 1. List comprehension com operações matemáticas complexas
+let numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let cubos_pares = [x * x * x for x in numeros where x % 2 == 0];
+print("Cubos dos números pares:", cubos_pares);
+
+# 2. List comprehension com múltiplas condições
+let multiplos_3_ou_5 = [x for x in numeros where x % 3 == 0 || x % 5 == 0];
+print("Múltiplos de 3 ou 5:", multiplos_3_ou_5);
+
+# 3. List comprehension com strings e manipulação
+let nomes = ["alice", "bob", "charlie", "diana"];
+let nomes_capitalizados = [nome.upper() for nome in nomes];  # Simplificado
+print("Nomes em maiúsculas:", nomes_capitalizados);
+
+# 4. List comprehension com cálculos baseados no índice (simulado)
+let indices = [0, 1, 2, 3, 4];
+let potencias_de_2 = [2 * 2 * 2 for i in indices where i < 3];  # Simula 2^i para i < 3
+print("Potências de 2 (simulado):", potencias_de_2);
+
+# 5. Nested list comprehension (usando duas compreensões)
+let matriz_numeros = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+let elementos_pares = [x for linha in matriz_numeros for x in linha where x % 2 == 0];
+print("Elementos pares da matriz:", elementos_pares);
+
+# 6. List comprehension com transformações condicionais
+let valores = [-3, -2, -1, 0, 1, 2, 3];
+let absolutos_positivos = [x * x for x in valores where x > 0];
+print("Quadrados dos positivos:", absolutos_positivos);
+
+# 7. Filtragem e transformação de dados complexos
+let dados = [10, 25, 30, 45, 50, 75, 80, 95];
+let processados = [x / 5 for x in dados where x >= 30 && x <= 80];
+print("Dados processados (>=30 e <=80, divididos por 5):", processados);
+
+print("=== TESTE AVANÇADO COMPLETO ===");

@@ -1,0 +1,5 @@
+// Hello World - Your First Waterfall Program
+// File extension: .wt (Waterfall)
+
+print("🌊 Hello, Waterfall!");
+print("Welcome to game-focused programming!");

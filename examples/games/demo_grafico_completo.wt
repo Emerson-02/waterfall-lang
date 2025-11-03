@@ -1,0 +1,99 @@
+print("🎮 === DEMO: SISTEMA GRÁFICO WATERFALL v2.0 ===");
+print("Criando jogo simples com sprites, sons e interação...");
+print("");
+
+let janela = CreateWindow(800, 600, "Waterfall Game Demo");
+
+if (janela) {
+    print("✅ Janela criada com sucesso!");
+    
+    SetFPS(60);
+    SetBackgroundColor("black");
+    
+    print("🎨 Configurações aplicadas");
+    
+    let player = CreateSprite(400, 300, 32, 32);
+    let enemy = CreateSprite(100, 100, 24, 24);
+    let powerup = CreateSprite(600, 200, 16, 16);
+    
+    print("🎮 Sprites criados:");
+    print("- Player: 400,300");
+    print("- Enemy: 100,100");
+    print("- PowerUp: 600,200");
+    
+    AddSprite(player);
+    AddSprite(enemy);
+    AddSprite(powerup);
+    
+    print("➕ Sprites adicionados à cena");
+    
+    print("");
+    print("🎯 CONTROLES:");
+    print("- WASD: Mover player");
+    print("- Mouse: Interação");
+    print("- ESC: Sair");
+    print("");
+    
+    let frames = 0;
+    let gameRunning = true;
+    
+    while (gameRunning && frames < 600) {
+        let continuar = RunFrame();
+        
+        if (!continuar) {
+            gameRunning = false;
+            break;
+        }
+        
+        if (IsKeyPressed("w")) {
+            print("⬆️ Movendo para cima");
+        }
+        
+        if (IsKeyPressed("s")) {
+            print("⬇️ Movendo para baixo");
+        }
+        
+        if (IsKeyPressed("a")) {
+            print("⬅️ Movendo para esquerda");
+        }
+        
+        if (IsKeyPressed("d")) {
+            print("➡️ Movendo para direita");
+        }
+        
+        if (IsKeyJustPressed("space")) {
+            print("🚀 Espaço pressionado!");
+        }
+        
+        if (IsMouseJustClicked(0)) {
+            let mousePos = GetMousePosition();
+            print("🖱️ Clique em: " + str(mousePos[0]) + "," + str(mousePos[1]));
+        }
+        
+        DrawRect(50, 50, 100, 50, "red");
+        DrawCircle(200, 150, 30, "blue");
+        DrawLine(0, 0, 100, 100, "green", 2);
+        DrawText("Waterfall Game!", 10, 10, 24, "white");
+        DrawText("Frame: " + str(frames), 10, 40, 16, "yellow");
+        
+        frames = frames + 1;
+        
+        if (frames % 60 == 0) {
+            print("⏱️ Frame " + str(frames) + " - FPS: 60");
+        }
+    }
+    
+    print("");
+    print("🎉 Demo executada com sucesso!");
+    print("Total de frames: " + str(frames));
+    
+    CloseWindow();
+    print("🚪 Janela fechada");
+    
+} else {
+    print("❌ Falha ao criar janela");
+    print("Verifique se o Pygame está instalado: pip install pygame");
+}
+
+print("");
+print("🏁 Demo concluída!");

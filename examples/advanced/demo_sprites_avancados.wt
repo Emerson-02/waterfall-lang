@@ -1,0 +1,67 @@
+print("🎮 === DEMO: SPRITES AVANÇADOS ===");
+print("Testando criação e manipulação de sprites");
+print("");
+
+let janela = CreateWindow(800, 600, "Demo Sprites Avançados");
+
+if (janela) {
+    print("✅ Janela para sprites criada!");
+    
+    SetBackgroundColor("black");
+    SetFPS(60);
+    
+    let sprite1 = CreateSprite(100, 100, 64, 64);
+    let sprite2 = CreateSprite(300, 200, 32, 32);
+    let sprite3 = CreateSprite(500, 300, 48, 48);
+    
+    AddSprite(sprite1);
+    AddSprite(sprite2);
+    AddSprite(sprite3);
+    
+    print("🎮 3 sprites criados e adicionados");
+    
+    let frames = 0;
+    let duracao = 300;
+    
+    while (frames < duracao) {
+        let rodando = RunFrame();
+        
+        if (!rodando) {
+            break;
+        }
+        
+        DrawRect(80, 80, 68, 68, "red");
+        DrawText("Sprite 1", 85, 155, 16, "white");
+        
+        DrawRect(284, 184, 36, 36, "green");
+        DrawText("Sprite 2", 285, 225, 16, "white");
+        
+        DrawRect(476, 276, 52, 52, "blue");
+        DrawText("Sprite 3", 480, 335, 16, "white");
+        
+        DrawText("SPRITES WATERFALL", 250, 50, 32, "yellow");
+        DrawText("Sprites renderizados: 3", 50, 400, 20, "cyan");
+        DrawText("Frame: " + str(frames), 50, 430, 18, "white");
+        
+        let mousePos = GetMousePosition();
+        DrawText("Mouse: " + str(mousePos[0]) + "," + str(mousePos[1]), 50, 460, 16, "lightgray");
+        
+        if (IsMouseJustClicked(0)) {
+            print("🖱️ Clique detectado em (" + str(mousePos[0]) + "," + str(mousePos[1]) + ")");
+        }
+        
+        frames = frames + 1;
+    }
+    
+    print("🧹 Limpando sprites...");
+    ClearSprites();
+    
+    CloseWindow();
+    print("🚪 Demo de sprites finalizada");
+    
+} else {
+    print("❌ Erro ao criar janela para sprites");
+}
+
+print("");
+print("✨ Demo de sprites avançados concluída!");

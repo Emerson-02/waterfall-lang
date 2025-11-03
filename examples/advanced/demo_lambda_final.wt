@@ -1,0 +1,97 @@
+# Demonstração Final das Funções Lambda
+print("=== DEMONSTRAÇÃO FINAL DAS LAMBDAS ===");
+
+# 1. Lambdas básicas
+quadrado = lambda x: x * x;
+cubo = lambda x: x * x * x;
+dobro = lambda x: x * 2;
+
+val1 = quadrado(4);
+val2 = cubo(3);
+val3 = dobro(7);
+
+print("quadrado(4) =", val1);
+print("cubo(3) =", val2);
+print("dobro(7) =", val3);
+
+# 2. Lambdas com múltiplos parâmetros
+soma = lambda a, b: a + b;
+produto = lambda x, y, z: x * y * z;
+media = lambda a, b: (a + b) / 2;
+
+val4 = soma(15, 25);
+val5 = produto(2, 3, 5);
+val6 = media(10, 20);
+
+print("soma(15, 25) =", val4);
+print("produto(2, 3, 5) =", val5);
+print("media(10, 20) =", val6);
+
+# 3. Lambda sem parâmetros
+pi = lambda: 3.14159;
+resposta = lambda: 42;
+
+val7 = pi();
+val8 = resposta();
+
+print("pi() =", val7);
+print("resposta() =", val8);
+
+# 4. Closure - lambdas capturam variáveis do escopo
+base = 100;
+multiplicador = lambda n: base * n;
+incrementador = lambda n: base + n;
+
+val9 = multiplicador(5);
+val10 = incrementador(23);
+
+print("base =", base);
+print("multiplicador(5) =", val9);
+print("incrementador(23) =", val10);
+
+# Alterando base - closure mantém valor original
+base = 999;
+val11 = multiplicador(5);
+print("base alterada =", base);
+print("multiplicador(5) ainda usa valor original =", val11);
+
+# 5. Lambdas em estruturas de dados
+operacoes = {};
+operacoes["add"] = lambda x, y: x + y;
+operacoes["sub"] = lambda x, y: x - y;
+operacoes["mul"] = lambda x, y: x * y;
+operacoes["div"] = lambda x, y: x / y;
+
+val12 = operacoes["add"](10, 5);
+val13 = operacoes["sub"](10, 5);
+val14 = operacoes["mul"](10, 5);
+val15 = operacoes["div"](10, 5);
+
+print("Operações através de dicionário:");
+print("add(10, 5) =", val12);
+print("sub(10, 5) =", val13);
+print("mul(10, 5) =", val14);
+print("div(10, 5) =", val15);
+
+# 6. Lambdas para validação e condições
+eh_par = lambda n: n % 2 == 0;
+eh_positivo = lambda n: n > 0;
+eh_maior_que_10 = lambda n: n > 10;
+
+print("Validações com lambda:");
+val16 = eh_par(8);
+val17 = eh_par(7);
+val18 = eh_positivo(5);
+val19 = eh_positivo(-3);
+val20 = eh_maior_que_10(15);
+val21 = eh_maior_que_10(3);
+
+print("eh_par(8) =", val16);
+print("eh_par(7) =", val17);
+print("eh_positivo(5) =", val18);
+print("eh_positivo(-3) =", val19);
+print("eh_maior_que_10(15) =", val20);
+print("eh_maior_que_10(3) =", val21);
+
+print("=== IMPLEMENTAÇÃO CONCLUÍDA COM SUCESSO ===");
+print("🎉 FUNÇÕES LAMBDA TOTALMENTE FUNCIONAIS! 🎉");

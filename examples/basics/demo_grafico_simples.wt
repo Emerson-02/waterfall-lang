@@ -1,0 +1,90 @@
+print("🎮 === DEMO: SISTEMA GRÁFICO WATERFALL v2.0 ===");
+print("Criando jogo simples com sprites, sons e interação...");
+print("");
+
+let janela = CreateWindow(800, 600, "Waterfall Game Demo");
+
+if (janela) {
+    print("✅ Janela criada com sucesso!");
+    
+    SetFPS(60);
+    SetBackgroundColor("black");
+    
+    print("🎨 Configurações aplicadas");
+    
+    let player = CreateSprite(400, 300, 32, 32);
+    let enemy = CreateSprite(100, 100, 24, 24);
+    
+    print("🎮 Sprites criados:");
+    print("- Player: posição (400,300)");
+    print("- Enemy: posição (100,100)");
+    
+    AddSprite(player);
+    AddSprite(enemy);
+    
+    print("➕ Sprites adicionados à cena");
+    
+    print("");
+    print("🎯 TESTE DE CONTROLES:");
+    print("- Testando teclas WASD");
+    print("- Testando clique do mouse");
+    print("");
+    
+    let frames = 0;
+    let maxFrames = 120;
+    
+    while (frames < maxFrames) {
+        let continuar = RunFrame();
+        
+        if (!continuar) {
+            break;
+        }
+        
+        if (IsKeyPressed("w")) {
+            print("⬆️ Tecla W pressionada");
+        }
+        
+        if (IsKeyPressed("s")) {
+            print("⬇️ Tecla S pressionada");
+        }
+        
+        if (IsKeyPressed("a")) {
+            print("⬅️ Tecla A pressionada");
+        }
+        
+        if (IsKeyPressed("d")) {
+            print("➡️ Tecla D pressionada");
+        }
+        
+        if (IsMouseJustClicked(0)) {
+            let mousePos = GetMousePosition();
+            print("🖱️ Clique detectado!");
+        }
+        
+        DrawRect(50, 50, 100, 50, "red");
+        DrawCircle(200, 150, 30, "blue");
+        DrawLine(0, 0, 100, 100, "green");
+        DrawText("Waterfall Game!", 10, 10, 24, "white");
+        DrawText("Frame atual", 10, 40, 16, "yellow");
+        
+        frames = frames + 1;
+        
+        if (frames == 60) {
+            print("⏱️ 60 frames executados - 1 segundo");
+        }
+    }
+    
+    print("");
+    print("🎉 Demo executada com sucesso!");
+    print("Total de frames executados: " + str(frames));
+    
+    CloseWindow();
+    print("🚪 Janela fechada");
+    
+} else {
+    print("❌ Falha ao criar janela");
+    print("Verifique se o Pygame está instalado: pip install pygame");
+}
+
+print("");
+print("🏁 Demo gráfica concluída!");

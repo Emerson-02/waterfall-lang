@@ -1,0 +1,83 @@
+//b
+Teste das Estruturas de Dados Nativas do Waterfall
+//f
+
+print("=== ESTRUTURAS DE DADOS WATERFALL ===");
+
+// 1. PILHA (Stack)
+print("\n1. PILHA (Stack):");
+let stack = Stack();
+stack.push(10);
+stack.push(20);
+stack.push(30);
+print(stack.view());
+print("Pop: " + stack.pop());
+print("Peek: " + stack.peek());
+print("Size: " + stack.size());
+
+// 2. FILA (Queue)
+print("\n2. FILA (Queue):");
+let queue = Queue();
+queue.enqueue("primeiro");
+queue.enqueue("segundo");
+queue.enqueue("terceiro");
+print(queue.view());
+print("Dequeue: " + queue.dequeue());
+print("Front: " + queue.front());
+print("Size: " + queue.size());
+
+// 3. FILA DE PRIORIDADE
+print("\n3. FILA DE PRIORIDADE:");
+let pq = PriorityQueue();
+pq.enqueue("baixa", 3);
+pq.enqueue("alta", 1);
+pq.enqueue("media", 2);
+print(pq.view());
+print("Dequeue: " + pq.dequeue());
+print("Peek: " + pq.peek());
+
+// 4. LISTA ENCADEADA
+print("\n4. LISTA ENCADEADA:");
+let list = LinkedList();
+list.append(100);
+list.append(200);
+list.prepend(50);
+print(list.view());
+print("Get index 1: " + list.get(1));
+print("Find 200: " + list.find(200));
+list.remove(100);
+print("After remove 100: " + list.view());
+
+// 5. LISTA DUPLAMENTE ENCADEADA
+print("\n5. LISTA DUPLAMENTE ENCADEADA:");
+let dlist = DoublyLinkedList();
+dlist.append("A");
+dlist.append("B");
+dlist.prepend("Z");
+print(dlist.view());
+dlist.remove("B");
+print("After remove B: " + dlist.view());
+
+// 6. ÁRVORE BINÁRIA
+print("\n6. ÁRVORE BINÁRIA:");
+let tree = BinaryTree();
+tree.insert(50);
+tree.insert(30);
+tree.insert(70);
+tree.insert(20);
+tree.insert(80);
+print(tree.view());
+print("Search 30: " + tree.search(30));
+print("Search 99: " + tree.search(99));
+
+// 7. GRAFO
+print("\n7. GRAFO:");
+let graph = Graph(false);
+graph.add_vertex("A");
+graph.add_vertex("B");
+graph.add_edge("A", "B", 5);
+graph.add_edge("B", "C", 3);
+print(graph.view());
+print("Vertices: " + graph.get_vertices());
+
+print("\n=== TODAS AS ESTRUTURAS FUNCIONANDO! ===");

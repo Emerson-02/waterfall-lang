@@ -1,0 +1,33 @@
+# Teste de List Comprehensions
+print("=== TESTE DE LIST COMPREHENSIONS ===");
+
+# 1. List comprehension simples
+let numeros = [1, 2, 3, 4, 5];
+let quadrados = [x * x for x in numeros];
+print("Números originais:", numeros);
+print("Quadrados:", quadrados);
+
+# 2. List comprehension com condição (where clause)
+let pares = [x for x in numeros where x % 2 == 0];
+print("Números pares:", pares);
+
+# 3. List comprehension com expressão mais complexa
+let duplos_pares = [x * 2 for x in numeros where x % 2 == 0];
+print("Dobro dos pares:", duplos_pares);
+
+# 4. List comprehension com strings
+let palavras = ["waterfall", "linguagem", "programacao"];
+let maiusculas = [palavra.upper() for palavra in palavras];
+print("Palavras em maiúsculas:", maiusculas);
+
+# 5. List comprehension aninhada (simulando com expressão)
+let matriz = [[1, 2], [3, 4], [5, 6]];
+let primeira_coluna = [linha[0] for linha in matriz];
+print("Primeira coluna:", primeira_coluna);
+
+# 6. Filtragem com condições múltiplas
+let range_numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let especiais = [x for x in range_numeros where x > 3 && x < 8];
+print("Números entre 3 e 8:", especiais);
+
+print("=== TESTE COMPLETO ===");

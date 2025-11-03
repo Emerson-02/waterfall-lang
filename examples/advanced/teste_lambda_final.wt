@@ -1,0 +1,60 @@
+# Teste Simples de Funções Lambda em Waterfall
+print("=== TESTE BÁSICO DE LAMBDAS ===");
+
+# 1. Lambda simples sem parâmetros
+print("1. Lambda sem parâmetros:");
+zero = lambda: 42;
+print("zero() =", zero());
+
+# 2. Lambda com um parâmetro
+print("2. Lambda com um parâmetro:");
+quadrado = lambda x: x * x;
+print("quadrado(5) =", quadrado(5));
+print("quadrado(7) =", quadrado(7));
+
+# 3. Lambda com dois parâmetros
+print("3. Lambda com dois parâmetros:");
+soma = lambda a, b: a + b;
+print("soma(3, 4) =", soma(3, 4));
+print("soma(10, 25) =", soma(10, 25));
+
+# 4. Lambda com três parâmetros
+print("4. Lambda com três parâmetros:");
+produto = lambda x, y, z: x * y * z;
+print("produto(2, 3, 4) =", produto(2, 3, 4));
+
+# 5. Lambda com operações matemáticas
+print("5. Lambda com operações matemáticas:");
+media = lambda a, b: (a + b) / 2;
+print("media(10, 20) =", media(10, 20));
+print("media(5, 15) =", media(5, 15));
+
+# 6. Lambda aplicada individualmente
+print("6. Lambda aplicada individualmente:");
+dobra = lambda n: n * 2;
+print("dobra(3) =", dobra(3));
+print("dobra(8) =", dobra(8));
+print("dobra(12) =", dobra(12));
+
+# 7. Lambda com closure (captura de variáveis)
+print("7. Lambda com closure:");
+multiplicador_base = 10;
+multiplicador = lambda n: multiplicador_base * n;
+print("multiplicador_base =", multiplicador_base);
+print("multiplicador(3) =", multiplicador(3));
+print("multiplicador(7) =", multiplicador(7));
+
+# Mudando a variável original - closure captura valor original
+multiplicador_base = 20;
+print("multiplicador_base alterada =", multiplicador_base);
+print("multiplicador(3) com closure =", multiplicador(3));
+
+# 8. Lambda aninhada
+print("8. Lambda aninhada:");
+fator = 100;
+adicionador = lambda x: x + fator;
+print("fator =", fator);
+print("adicionador(5) =", adicionador(5));
+print("adicionador(15) =", adicionador(15));
+
+print("=== TESTE CONCLUÍDO COM SUCESSO ===");

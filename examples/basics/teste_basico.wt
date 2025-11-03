@@ -1,0 +1,21 @@
+//b
+Teste básico dos recursos implementados
+//f
+
+// 1. Números negativos
+let negativo = -42;
+print("Número negativo: " + negativo);
+
+// 2. Else if
+let valor = 15;
+if (valor < 10) {
+    print("Menor que 10");
+} else if (valor < 20) {
+    print("Entre 10 e 20");
+} else {
+    print("Maior que 20");
+}
+
+// 3. Operador ternário
+let resultado = valor > 10 ? "Grande" : "Pequeno";
+print("Resultado: " + resultado);

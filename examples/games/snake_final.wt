@@ -1,0 +1,157 @@
+print("🐍 SNAKE GAME EM WATERFALL v2.0");
+print("=================================");
+
+CreateWindow(800, 600, "🐍 Snake Game - Waterfall");
+SetFPS(6);
+SetBackgroundColor("black");
+
+let grid_size = 20;
+let snake_x = 400;
+let snake_y = 300;
+let snake_dir_x = grid_size;
+let snake_dir_y = 0;
+let food_x = 200;
+let food_y = 200;
+let score = 0;
+let game_over = false;
+
+let body1_x = 380;
+let body1_y = 300;
+let body2_x = 360;
+let body2_y = 300;
+
+print("🎮 Controles:");
+print("WASD - Mover a cobra");
+print("ESC - Sair do jogo");
+print("");
+
+let frames = 0;
+
+while (frames < 1000) {
+    let engine_ok = RunFrame();
+    
+    if (engine_ok == false) {
+        break;
+    }
+    
+    if (IsKeyJustPressed("w")) {
+        if (snake_dir_y == 0) {
+            snake_dir_x = 0;
+            snake_dir_y = -grid_size;
+        }
+    }
+    
+    if (IsKeyJustPressed("s")) {
+        if (snake_dir_y == 0) {
+            snake_dir_x = 0;
+            snake_dir_y = grid_size;
+        }
+    }
+    
+    if (IsKeyJustPressed("a")) {
+        if (snake_dir_x == 0) {
+            snake_dir_x = -grid_size;
+            snake_dir_y = 0;
+        }
+    }
+    
+    if (IsKeyJustPressed("d")) {
+        if (snake_dir_x == 0) {
+            snake_dir_x = grid_size;
+            snake_dir_y = 0;
+        }
+    }
+    
+    if (IsKeyJustPressed("escape")) {
+        break;
+    }
+    
+    let restart_pressed = IsKeyJustPressed("r");
+    if (restart_pressed) {
+        if (game_over) {
+            snake_x = 400;
+            snake_y = 300;
+            snake_dir_x = grid_size;
+            snake_dir_y = 0;
+            score = 0;
+            game_over = false;
+            body1_x = 380;
+            body1_y = 300;
+            body2_x = 360;
+            body2_y = 300;
+            food_x = 200;
+            food_y = 200;
+        }
+    }
+    
+    if (game_over == false) {
+        body2_x = body1_x;
+        body2_y = body1_y;
+        body1_x = snake_x;
+        body1_y = snake_y;
+        
+        snake_x = snake_x + snake_dir_x;
+        snake_y = snake_y + snake_dir_y;
+        
+        if (snake_x < 0) { game_over = true; }
+        if (snake_x >= 800) { game_over = true; }
+        if (snake_y < 0) { game_over = true; }
+        if (snake_y >= 600) { game_over = true; }
+        
+        let hit_body1 = (snake_x == body1_x);
+        if (hit_body1) {
+            let same_y = (snake_y == body1_y);
+            if (same_y) {
+                game_over = true;
+            }
+        }
+        
+        let hit_body2 = (snake_x == body2_x);
+        if (hit_body2) {
+            let same_y2 = (snake_y == body2_y);
+            if (same_y2) {
+                game_over = true;
+            }
+        }
+        
+        let food_hit_x = (snake_x == food_x);
+        if (food_hit_x) {
+            let food_hit_y = (snake_y == food_y);
+            if (food_hit_y) {
+                score = score + 10;
+                if (score == 10) { food_x = 320; food_y = 240; }
+                if (score == 20) { food_x = 480; food_y = 360; }
+                if (score == 30) { food_x = 240; food_y = 180; }
+                if (score == 40) { food_x = 560; food_y = 280; }
+                if (score == 50) { food_x = 120; food_y = 400; }
+                if (score == 60) { food_x = 640; food_y = 160; }
+                if (score >= 70) { food_x = 160; food_y = 120; }
+            }
+        }
+    }
+    
+    DrawRect(snake_x, snake_y, grid_size, grid_size, "lime");
+    DrawRect(body1_x, body1_y, grid_size, grid_size, "green");
+    DrawRect(body2_x, body2_y, grid_size, grid_size, "darkgreen");
+    
+    DrawRect(food_x, food_y, grid_size, grid_size, "red");
+    
+    DrawText("Score: " + score, 10, 10, 24, "white");
+    DrawText("WASD = Mover", 10, 40, 16, "gray");
+    DrawText("ESC = Sair", 10, 60, 16, "gray");
+    
+    if (game_over) {
+        DrawRect(250, 250, 300, 150, "black");
+        DrawText("GAME OVER!", 280, 280, 36, "red");
+        DrawText("Score: " + score, 300, 320, 20, "white");
+        DrawText("R = Reiniciar", 300, 350, 16, "yellow");
+    }
+    
+    frames = frames + 1;
+}
+
+CloseWindow();
+print("");
+print("🎉 Jogo finalizado!");
+print("Score final: " + score);
+print("Obrigado por jogar Snake em Waterfall!");

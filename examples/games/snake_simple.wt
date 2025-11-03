@@ -1,0 +1,87 @@
+// Simple Snake Game in Waterfall
+// Use arrow keys to move, avoid hitting walls!
+
+print("Starting Snake Game...");
+
+// Initialize window
+createWindow(800, 600, "Snake Game - Waterfall");
+setBackgroundColor(20, 20, 40);
+
+// Game variables
+let snakeX = 400;
+let snakeY = 300;
+let snakeSize = 20;
+let velocityX = 0;
+let velocityY = 0;
+let speed = 5;
+
+// Food
+let foodX = 200;
+let foodY = 200;
+let foodSize = 15;
+
+let score = 0;
+let running = true;
+
+print("Game started! Use arrow keys to move.");
+
+// Game loop
+while (running) {
+    clearScreen();
+    
+    // Input handling
+    if (isKeyPressed("UP")) {
+        velocityX = 0;
+        velocityY = -speed;
+    }
+    if (isKeyPressed("DOWN")) {
+        velocityX = 0;
+        velocityY = speed;
+    }
+    if (isKeyPressed("LEFT")) {
+        velocityX = -speed;
+        velocityY = 0;
+    }
+    if (isKeyPressed("RIGHT")) {
+        velocityX = speed;
+        velocityY = 0;
+    }
+    
+    // Update snake position
+    snakeX = snakeX + velocityX;
+    snakeY = snakeY + velocityY;
+    
+    // Check wall collision
+    if (snakeX < 0 || snakeX > 800 || snakeY < 0 || snakeY > 600) {
+        print("Game Over! Score:", score);
+        running = false;
+    }
+    
+    // Check food collision (simple distance check)
+    let distX = snakeX - foodX;
+    let distY = snakeY - foodY;
+    if (distX < 20 && distX > -20 && distY < 20 && distY > -20) {
+        score = score + 1;
+        foodX = random() * 700 + 50;
+        foodY = random() * 500 + 50;
+        print("Score:", score);
+    }
+    
+    // Draw snake
+    drawRect(snakeX, snakeY, snakeSize, snakeSize, [0, 255, 0]);
+    
+    // Draw food
+    drawCircle(foodX, foodY, foodSize, [255, 0, 0]);
+    
+    // Draw score
+    drawText("Score: " + str(score), 10, 10, 32, [255, 255, 255]);
+    
+    updateScreen();
+    
+    if (shouldQuit()) {
+        running = false;
+    }
+}
+
+closeWindow();
+print("Thanks for playing!");

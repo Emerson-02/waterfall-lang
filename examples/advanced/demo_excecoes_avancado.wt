@@ -1,0 +1,368 @@
+print("🎮 === DEMO AVANÇADA: SISTEMA COMPLETO COM EXCEÇÕES ===");
+print("Game Engine + OOP + Exceções + Sintaxe C#");
+print();
+
+// Base class para entidades do jogo (Sintaxe C#)
+abstract class Entity {
+    protected var x;
+    protected var y;
+    protected var health;
+    protected var maxHealth;
+    public static var totalEntities = 0;
+    
+    constructor(x, y, health) {
+        this.x = x;
+        this.y = y;
+        this.health = health;
+        this.maxHealth = health;
+        Entity.totalEntities = Entity.totalEntities + 1;
+    }
+    
+    public met takeDamage(damage) {
+        if (damage < 0) {
+            throw {
+                "type": "InvalidDamageError",
+                "message": "Dano não pode ser negativo: " + str(damage)
+            };
+        }
+        
+        this.health = this.health - damage;
+        if (this.health < 0) {
+            this.health = 0;
+        }
+        return this.health;
+    }
+    
+    public met heal(amount) {
+        if (amount < 0) {
+            throw {
+                "type": "InvalidHealError", 
+                "message": "Cura não pode ser negativa: " + str(amount)
+            };
+        }
+        
+        this.health = this.health + amount;
+        if (this.health > this.maxHealth) {
+            this.health = this.maxHealth;
+        }
+        return this.health;
+    }
+    
+    abstract met update();
+}
+
+// Player class (Sintaxe C#)
+class Player : Entity {
+    private var name;
+    private var level;
+    private var inventory;
+    
+    constructor(name, x, y) {
+        super(x, y, 100);  // 100 HP
+        this.name = name;
+        this.level = 1;
+        this.inventory = [];
+    }
+    
+    public met addItem(item) {
+        if (item == null || item == "") {
+            throw {
+                "type": "InvalidItemError",
+                "message": "Item não pode ser null ou vazio"
+            };
+        }
+        
+        if (len(this.inventory) >= 5) {
+            throw {
+                "type": "InventoryFullError",
+                "message": "Inventário cheio! Máximo 5 itens."
+            };
+        }
+        
+        this.inventory.append(item);
+        return len(this.inventory);
+    }
+    
+    public met useItem(index) {
+        try {
+            if (index < 0 || index >= len(this.inventory)) {
+                throw {
+                    "type": "InvalidIndexError",
+                    "message": "Índice " + str(index) + " inválido para inventário"
+                };
+            }
+            
+            let item = this.inventory[index];
+            
+            // Remove item do inventário
+            let newInventory = [];
+            for (let i = 0; i < len(this.inventory); i = i + 1) {
+                if (i != index) {
+                    newInventory.append(this.inventory[i]);
+                }
+            }
+            this.inventory = newInventory;
+            
+            return item;
+            
+        } catch (e) {
+            throw {
+                "type": "ItemUsageError",
+                "message": "Erro ao usar item: " + e.message
+            };
+        }
+    }
+    
+    public met update() {
+        return "Player " + this.name + " atualizado";
+    }
+    
+    public met getStats() {
+        return {
+            "name": this.name,
+            "level": this.level,
+            "health": this.health,
+            "maxHealth": this.maxHealth,
+            "inventorySize": len(this.inventory)
+        };
+    }
+}
+
+// Enemy class (Sintaxe C#)
+class Enemy : Entity {
+    private var enemyType;
+    private var attackPower;
+    
+    constructor(type, x, y, health, attackPower) {
+        super(x, y, health);
+        this.enemyType = type;
+        this.attackPower = attackPower;
+    }
+    
+    public met attack(target) {
+        try {
+            if (target == null) {
+                throw {
+                    "type": "InvalidTargetError",
+                    "message": "Alvo do ataque não pode ser null"
+                };
+            }
+            
+            if (this.health <= 0) {
+                throw {
+                    "type": "DeadEnemyError",
+                    "message": "Inimigo morto não pode atacar"
+                };
+            }
+            
+            let damage = this.attackPower;
+            target.takeDamage(damage);
+            
+            return {
+                "attacker": this.enemyType,
+                "damage": damage,
+                "targetHealth": target.health
+            };
+            
+        } catch (e) {
+            throw {
+                "type": "AttackError",
+                "message": "Erro no ataque: " + e.message
+            };
+        }
+    }
+    
+    public met update() {
+        return "Enemy " + this.enemyType + " atualizado";
+    }
+}
+
+// Game Manager com tratamento robusto de exceções
+class GameManager {
+    private var players;
+    private var enemies;
+    
+    constructor() {
+        this.players = [];
+        this.enemies = [];
+    }
+    
+    public met addPlayer(name, x, y) {
+        try {
+            if (name == "" || name == null) {
+                throw {
+                    "type": "InvalidPlayerError",
+                    "message": "Nome do jogador é obrigatório"
+                };
+            }
+            
+            let player = new Player(name, x, y);
+            this.players.append(player);
+            
+            print("✅ Jogador " + name + " adicionado ao jogo");
+            return player;
+            
+        } catch (e) {
+            print("❌ Erro ao adicionar jogador: " + e.message);
+            return null;
+        }
+    }
+    
+    public met spawnEnemy(type, x, y, health, attackPower) {
+        try {
+            let enemy = new Enemy(type, x, y, health, attackPower);
+            this.enemies.append(enemy);
+            
+            print("👹 Inimigo " + type + " spawnado");
+            return enemy;
+            
+        } catch (e) {
+            print("❌ Erro ao spawnar inimigo: " + e.message);
+            return null;
+        }
+    }
+    
+    public met simulateBattle(playerIndex, enemyIndex) {
+        try {
+            if (playerIndex < 0 || playerIndex >= len(this.players)) {
+                throw {
+                    "type": "InvalidPlayerIndexError",
+                    "message": "Índice de jogador inválido: " + str(playerIndex)
+                };
+            }
+            
+            if (enemyIndex < 0 || enemyIndex >= len(this.enemies)) {
+                throw {
+                    "type": "InvalidEnemyIndexError", 
+                    "message": "Índice de inimigo inválido: " + str(enemyIndex)
+                };
+            }
+            
+            let player = this.players[playerIndex];
+            let enemy = this.enemies[enemyIndex];
+            
+            print("⚔️ Batalha: " + player.name + " vs " + enemy.enemyType);
+            
+            // Turno do inimigo
+            try {
+                let attackResult = enemy.attack(player);
+                print("👹 " + attackResult.attacker + " atacou por " + str(attackResult.damage) + " de dano");
+                print("❤️ " + player.name + " tem " + str(attackResult.targetHealth) + " HP");
+                
+                if (player.health <= 0) {
+                    print("💀 " + player.name + " foi derrotado!");
+                    return {"winner": "enemy", "survivor": enemy};
+                }
+                
+            } catch (e) {
+                print("❌ Erro no turno do inimigo: " + e.message);
+            }
+            
+            // Turno do jogador
+            try {
+                let playerDamage = 25;
+                enemy.takeDamage(playerDamage);
+                print("⚔️ " + player.name + " contra-atacou por " + str(playerDamage) + " de dano");
+                print("💚 " + enemy.enemyType + " tem " + str(enemy.health) + " HP");
+                
+                if (enemy.health <= 0) {
+                    print("🏆 " + player.name + " venceu a batalha!");
+                    return {"winner": "player", "survivor": player};
+                }
+                
+            } catch (e) {
+                print("❌ Erro no turno do jogador: " + e.message);
+            }
+            
+            return {"winner": "ongoing", "playerHP": player.health, "enemyHP": enemy.health};
+            
+        } catch (e) {
+            print("❌ Erro crítico na batalha: " + e.message);
+            return {"winner": "error", "error": e.message};
+            
+        } finally {
+            print("🔄 Turno de batalha finalizado");
+        }
+    }
+}
+
+// === DEMO COMPLETA ===
+print("🎮 Iniciando demo do sistema completo...");
+print();
+
+let gameManager = new GameManager();
+
+// Teste 1: Criação de jogadores
+print("📋 Teste 1: Criação de jogadores");
+try {
+    let player1 = gameManager.addPlayer("Heroi", 10, 20);
+    let player2 = gameManager.addPlayer("Mago", 15, 25);
+    
+} catch (e) {
+    print("❌ Erro inesperado: " + e.message);
+}
+print();
+
+// Teste 2: Spawn de inimigos
+print("📋 Teste 2: Spawn de inimigos");
+try {
+    let orc = gameManager.spawnEnemy("Orc", 50, 60, 80, 15);
+    let goblin = gameManager.spawnEnemy("Goblin", 30, 40, 50, 10);
+    
+} catch (e) {
+    print("❌ Erro ao spawnar: " + e.message);
+}
+print();
+
+// Teste 3: Gerenciamento de inventário
+print("📋 Teste 3: Gerenciamento de inventário");
+try {
+    let player = gameManager.players[0];  // Herói
+    
+    player.addItem("Poção de Vida");
+    player.addItem("Espada de Ferro");
+    player.addItem("Escudo de Madeira");
+    
+    print("📦 Inventário: " + str(len(player.inventory)) + " itens");
+    
+    let item = player.useItem(0);
+    print("🧪 Usou: " + item);
+    print("📦 Inventário após uso: " + str(len(player.inventory)) + " itens");
+    
+} catch (e) {
+    print("❌ Erro de inventário: " + e.message);
+}
+print();
+
+// Teste 4: Sistema de batalha
+print("📋 Teste 4: Sistema de batalha");
+try {
+    let result = gameManager.simulateBattle(0, 0);  // Herói vs Orc
+    print("🏁 Resultado: " + result.winner);
+    
+} catch (e) {
+    print("❌ Erro na batalha: " + e.message);
+}
+print();
+
+// Teste 5: Teste de exceções específicas
+print("📋 Teste 5: Exceções específicas");
+try {
+    let player = gameManager.players[0];
+    
+    // Teste erro de cura negativa
+    player.heal(-10);
+    
+} catch (e) {
+    print("❌ Capturado erro esperado: " + e.type + " - " + e.message);
+}
+print();
+
+print("🎉 === DEMO COMPLETA FINALIZADA ===");
+print("✅ Sistema funcionando com:");
+print("  - Orientação a Objetos completa (Sintaxe C#)");
+print("  - Tratamento robusto de exceções");
+print("  - Herança e polimorfismo");
+print("  - Integração total de todos os recursos");
+print();
+print("🏆 WATERFALL = LINGUAGEM ENTERPRISE COMPLETA! 🚀");

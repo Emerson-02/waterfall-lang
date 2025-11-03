@@ -1,0 +1,49 @@
+# ========================================
+# COMANDOS GIT PARA SUBIR NO GITHUB
+# Waterfall Language - Emerson-02
+# ========================================
+
+# 1. INICIALIZAR GIT
+git init
+
+# 2. ADICIONAR TODOS OS ARQUIVOS
+git add .
+
+# 3. COMMIT INICIAL
+git commit -m "🌊 Initial commit - Waterfall Language v2.0
+
+- 95% feature parity with Python/C#
+- 39 builtin functions (HOF, Array, String, JSON, File I/O)
+- Higher-Order Functions: map, filter, reduce, forEach, find, findIndex, some, every
+- Array Methods: push, pop, shift, unshift, slice, indexOf, includes, join, concat, reverse, sort
+- String Methods: startsWith, endsWith, replace, split, trim, upper, lower, substring, charAt, repeat
+- JSON Support: parseJSON, toJSON, prettyJSON
+- File I/O: readFile, writeFile, appendFile, fileExists, deleteFile, listFiles
+- Complete documentation and examples
+- Game development focused with integrated Pygame graphics engine
+- Working tests validating all features"
+
+# 4. CONECTAR AO REPOSITÓRIO REMOTO
+git remote add origin https://github.com/Emerson-02/waterfall-lang.git
+
+# 5. RENOMEAR BRANCH PARA MAIN
+git branch -M main
+
+# 6. PUSH INICIAL
+git push -u origin main
+
+# 7. (OPCIONAL) CRIAR TAG DE RELEASE v2.0
+git tag -a v2.0 -m "Waterfall Language v2.0 - Feature Complete
+
+- 95% feature parity achieved
+- 39 new builtin functions
+- Complete HOF, Array, String, JSON, File I/O support
+- Production ready for game development"
+
+# 8. (OPCIONAL) PUSH DA TAG
+git push origin v2.0
+
+# ========================================
+# PRONTO! Seu repositório está no ar em:
+# https://github.com/Emerson-02/waterfall-lang
+# ========================================

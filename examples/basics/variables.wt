@@ -1,0 +1,59 @@
+// Variables and Data Types Example
+
+print("=== VARIABLES AND DATA TYPES ===");
+
+// Numbers
+let age = 25;
+let pi = 3.14159;
+let negative = -42;
+
+print("Age:", age);
+print("Pi:", pi);
+print("Negative:", negative);
+
+// Strings
+let name = "Waterfall";
+let greeting = "Hello, " + name + "!";
+
+print("Name:", name);
+print("Greeting:", greeting);
+
+// Booleans
+let isActive = true;
+let isDone = false;
+
+print("Is Active:", isActive);
+print("Is Done:", isDone);
+
+// Arrays
+let numbers = [1, 2, 3, 4, 5];
+let mixed = [1, "two", true, 3.14];
+
+print("Numbers:", numbers);
+print("Mixed array:", mixed);
+print("First number:", numbers[0]);
+print("Array length:", len(numbers));
+
+// Dictionaries
+let person = {
+    "name": "Alice",
+    "age": 30,
+    "city": "New York"
+};
+
+print("Person:", person);
+print("Person name:", person["name"]);
+print("Person age:", person["age"]);
+
+// Constants
+const MAX_SCORE = 100;
+const GAME_TITLE = "My Game";
+
+print("Max Score:", MAX_SCORE);
+print("Game Title:", GAME_TITLE);
+
+// Null value
+let nothing = null;
+print("Nothing:", nothing);
+
+print("=== END ===");

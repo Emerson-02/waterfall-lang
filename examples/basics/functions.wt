@@ -1,0 +1,49 @@
+// Functions Example
+
+print("=== FUNCTIONS ===");
+
+// 1. Simple function
+met greet(name) {
+    return "Hello, " + name + "!";
+}
+
+let message = greet("World");
+print(message);
+
+// 2. Function with multiple parameters
+met add(a, b) {
+    return a + b;
+}
+
+let sum = add(10, 5);
+print("10 + 5 =", sum);
+
+// 3. Function with calculations
+met calculateArea(width, height) {
+    let area = width * height;
+    return area;
+}
+
+let rectArea = calculateArea(10, 20);
+print("Rectangle area:", rectArea);
+
+// 4. Lambda functions
+let square = lambda x: x * x;
+let multiply = lambda a, b: a * b;
+
+print("Square of 5:", square(5));
+print("3 * 4 =", multiply(3, 4));
+
+// 5. Lambda with no parameters
+let getAnswer = lambda: 42;
+print("The answer:", getAnswer());
+
+// 6. Using functions in expressions
+met double(n) {
+    return n * 2;
+}
+
+let result = double(5) + double(3);
+print("double(5) + double(3) =", result);
+
+print("=== END ===");

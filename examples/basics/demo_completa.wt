@@ -1,0 +1,117 @@
+//b
+🎯 DEMONSTRAÇÃO COMPLETA WATERFALL 
+Estruturas de dados + Manipulação de arquivos
+//f
+
+print("🌊 === WATERFALL LANGUAGE - DEMO COMPLETA === 🌊");
+
+// 📚 Sistema de Gerenciamento de Biblioteca
+print("\\n📚 SISTEMA DE BIBLIOTECA:");
+
+// Stack para histórico de operações  
+let historico = Stack();
+historico.push("Sistema iniciado");
+
+// Queue para fila de empréstimos
+let filaEmprestimos = Queue();
+filaEmprestimos.enqueue("Livro: 1984");
+filaEmprestimos.enqueue("Livro: Dom Casmurro");
+
+// PriorityQueue para reservas (prioridade por VIP)
+let reservas = PriorityQueue();
+reservas.enqueue("João (Regular)", 3);
+reservas.enqueue("Maria (VIP)", 1);
+reservas.enqueue("Pedro (Premium)", 2);
+
+// BinaryTree para catálogo ordenado
+let catalogo = BinaryTree();
+catalogo.insert("Algoritmos");
+catalogo.insert("Python");
+catalogo.insert("JavaScript");
+catalogo.insert("C++");
+
+print("\\n📋 Status do Sistema:");
+print("Histórico: " + historico.view());
+print("Fila de empréstimos: " + filaEmprestimos.view());
+print("Reservas por prioridade: " + reservas.view());
+print("Catálogo ordenado: " + catalogo.view());
+
+// 🔄 Processamento
+print("\\n🔄 Processando operações...");
+let proximoEmprestimo = filaEmprestimos.dequeue();
+let proximaReserva = reservas.dequeue();
+historico.push("Empréstimo: " + proximoEmprestimo);
+historico.push("Reserva atendida: " + proximaReserva);
+
+print("✅ Empréstimo processado: " + proximoEmprestimo);
+print("🌟 Reserva VIP atendida: " + proximaReserva);
+
+// 💾 Salvando relatório em arquivo
+print("\\n💾 Gerando relatório...");
+let relatorio = File("relatorio_biblioteca.txt", "w");
+if (relatorio.open()) {
+    relatorio.write("=== RELATÓRIO DA BIBLIOTECA ===\\n");
+    relatorio.write("Data: " + "2025-08-08" + "\\n\\n");
+    relatorio.write("HISTÓRICO DE OPERAÇÕES:\\n");
+    
+    // Extraindo dados do stack (último histórico)
+    relatorio.write("- " + historico.peek() + "\\n");
+    
+    relatorio.write("\\nPRÓXIMOS EMPRÉSTIMOS:\\n");
+    relatorio.write("- " + filaEmprestimos.front() + "\\n");
+    
+    relatorio.write("\\nCATÁLOGO DISPONÍVEL:\\n");
+    relatorio.write("- Livros organizados alfabeticamente\\n");
+    
+    relatorio.close();
+    print("✅ Relatório salvo: relatorio_biblioteca.txt");
+} else {
+    print("❌ Erro ao salvar relatório");
+}
+
+// 📖 Lendo e exibindo relatório
+print("\\n📖 Conteúdo do relatório:");
+let leitor = File("relatorio_biblioteca.txt", "r");
+if (leitor.open()) {
+    let conteudo = leitor.read();
+    print(conteudo);
+    leitor.close();
+} else {
+    print("❌ Erro ao ler relatório");
+}
+
+// 🎲 Operações avançadas com estruturas
+print("\\n🎲 OPERAÇÕES AVANÇADAS:");
+
+// Grafo de relacionamentos entre livros
+let relacionamentos = Graph(false);
+relacionamentos.add_edge("Ficção", "1984", 1);
+relacionamentos.add_edge("Ficção", "Fahrenheit 451", 1);
+relacionamentos.add_edge("Clássicos", "Dom Casmurro", 1);
+print("Relacionamentos: " + relacionamentos.view());
+
+// Lista encadeada de autores favoritos
+let autoresFavoritos = LinkedList();
+autoresFavoritos.append("George Orwell");
+autoresFavoritos.append("Machado de Assis");
+autoresFavoritos.prepend("Ray Bradbury");
+print("Autores favoritos: " + autoresFavoritos.view());
+
+// Operador ternário para categoria
+let livrosDisponiveis = 25;
+let categoria = livrosDisponiveis > 20 ? "Biblioteca Grande" : livrosDisponiveis > 10 ? "Biblioteca Média" : "Biblioteca Pequena";
+print("Categoria: " + categoria);
+
+// Dicionário de estatísticas
+let stats = {"total_livros": 150, "emprestados": 45, "reservados": 12};
+let disponíveis = stats["total_livros"] - stats["emprestados"] - stats["reservados"];
+print("Livros disponíveis: " + disponíveis);
+
+// Tupla de coordenadas da biblioteca
+let localizacao = (-23.550, -46.633, "São Paulo");
+print("Localização: Lat " + localizacao[0] + ", Lng " + localizacao[1] + " - " + localizacao[2]);
+
+print("\\n🎉 === DEMONSTRAÇÃO COMPLETA CONCLUÍDA! === 🎉");
+print("✨ Waterfall suporta todas as estruturas de dados modernas!");
+print("📁 Manipulação completa de arquivos implementada!");
+print("🚀 Linguagem pronta para desenvolvimento avançado!");

@@ -1,0 +1,78 @@
+// Advanced Features: Lambdas and List Comprehensions
+
+print("=== ADVANCED FEATURES ===");
+
+// 1. Lambda Functions
+print("1. Lambda Functions:");
+
+let square = lambda x: x * x;
+let cube = lambda x: x * x * x;
+let add = lambda a, b: a + b;
+
+print("square(5) =", square(5));
+print("cube(3) =", cube(3));
+print("add(10, 20) =", add(10, 20));
+
+// 2. Lambdas with closures
+print("2. Lambdas with Closures:");
+
+let multiplier = 10;
+let multiplyByTen = lambda x: x * multiplier;
+
+print("multiplyByTen(5) =", multiplyByTen(5));
+
+// Change the variable - closure preserves original value
+multiplier = 100;
+print("After changing multiplier, multiplyByTen(5) =", multiplyByTen(5));
+
+// 3. Lambdas in data structures
+print("3. Lambdas in Data Structures:");
+
+let operations = {};
+operations["add"] = lambda a, b: a + b;
+operations["sub"] = lambda a, b: a - b;
+operations["mul"] = lambda a, b: a * b;
+operations["div"] = lambda a, b: a / b;
+
+print("operations add(15, 5) =", operations["add"](15, 5));
+print("operations mul(6, 7) =", operations["mul"](6, 7));
+
+// 4. List Comprehensions
+print("4. List Comprehensions:");
+
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+print("Original numbers:", numbers);
+
+// Square all numbers
+let squares = [x * x for x in numbers];
+print("Squares:", squares);
+
+// Filter even numbers
+let evens = [x for x in numbers where x % 2 == 0];
+print("Evens:", evens);
+
+// Filter odd numbers and square them
+let oddSquares = [x * x for x in numbers where x % 2 != 0];
+print("Odd squares:", oddSquares);
+
+// 5. Nested List Comprehensions
+print("5. Nested List Comprehensions:");
+
+let matrix = [[i * j for j in [1, 2, 3]] for i in [1, 2, 3]];
+print("3x3 multiplication matrix:", matrix);
+
+// 6. Combining lambdas with comprehensions
+print("6. Combining Lambdas with Comprehensions:");
+
+let transform = lambda x: x * 2 + 1;
+let result = [1, 2, 3, 4, 5];
+let transformed = [];
+
+foreach (num in result) {
+    let val = transform(num);
+    transformed[len(transformed)] = val;
+}
+
+print("Transformed:", transformed);
+
+print("=== END ===");

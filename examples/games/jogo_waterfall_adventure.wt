@@ -1,0 +1,123 @@
+print("🎮 === JOGO INTERATIVO: WATERFALL ADVENTURE ===");
+print("Controle o herói com WASD, colete power-ups!");
+print("");
+
+let janela = CreateWindow(800, 600, "Waterfall Adventure");
+
+if (janela) {
+    print("✅ Janela do jogo criada!");
+    
+    SetFPS(60);
+    SetBackgroundColor("darkblue");
+    
+    let heroi = CreateSprite(400, 300, 32, 32);
+    let powerup1 = CreateSprite(200, 150, 16, 16);
+    let powerup2 = CreateSprite(600, 450, 16, 16);
+    let inimigo = CreateSprite(100, 100, 24, 24);
+    
+    AddSprite(heroi);
+    AddSprite(powerup1);
+    AddSprite(powerup2);
+    AddSprite(inimigo);
+    
+    print("🎮 Objetos do jogo criados!");
+    print("- Herói azul (centro)");
+    print("- Power-ups verdes");
+    print("- Inimigo vermelho");
+    
+    let pontos = 0;
+    let velocidade = 5;
+    let frames = 0;
+    let jogoAtivo = true;
+    
+    print("");
+    print("🎯 CONTROLES:");
+    print("W/A/S/D - Mover herói");
+    print("Mouse - Clique para info");
+    print("ESC - Sair");
+    print("");
+    print("🎲 OBJETIVO: Colete os power-ups verdes!");
+    print("");
+    
+    while (jogoAtivo && frames < 1800) {
+        let continuando = RunFrame();
+        
+        if (!continuando) {
+            jogoAtivo = false;
+            break;
+        }
+        
+        let heroiX = 400;
+        let heroiY = 300;
+        
+        if (IsKeyPressed("w")) {
+            heroiY = heroiY - velocidade;
+            if (heroiY < 0) heroiY = 0;
+        }
+        
+        if (IsKeyPressed("s")) {
+            heroiY = heroiY + velocidade;
+            if (heroiY > 568) heroiY = 568;
+        }
+        
+        if (IsKeyPressed("a")) {
+            heroiX = heroiX - velocidade;
+            if (heroiX < 0) heroiX = 0;
+        }
+        
+        if (IsKeyPressed("d")) {
+            heroiX = heroiX + velocidade;
+            if (heroiX > 768) heroiX = 768;
+        }
+        
+        if (IsMouseJustClicked(0)) {
+            let mouse = GetMousePosition();
+            print("🖱️ Clique em (" + str(mouse[0]) + "," + str(mouse[1]) + ")");
+        }
+        
+        DrawRect(0, 0, 800, 600, "black");
+        
+        DrawRect(heroiX, heroiY, 32, 32, "blue");
+        
+        DrawRect(200, 150, 16, 16, "green");
+        DrawRect(600, 450, 16, 16, "green");
+        
+        DrawRect(100, 100, 24, 24, "red");
+        
+        DrawText("WATERFALL ADVENTURE", 10, 10, 32, "white");
+        DrawText("Pontos: " + str(pontos), 10, 50, 24, "yellow");
+        DrawText("Colete os power-ups verdes!", 10, 80, 18, "white");
+        DrawText("Use WASD para mover", 10, 105, 16, "lightgray");
+        
+        let tempoJogo = frames / 60;
+        DrawText("Tempo: " + str(tempoJogo) + "s", 600, 10, 20, "cyan");
+        
+        if (frames == 180) {
+            print("⭐ 3 segundos de jogo!");
+        }
+        
+        if (frames == 600) {
+            print("⭐ 10 segundos de jogo!");
+        }
+        
+        if (frames == 1200) {
+            print("⭐ 20 segundos de jogo!");
+        }
+        
+        frames = frames + 1;
+    }
+    
+    print("");
+    print("🎉 JOGO FINALIZADO!");
+    print("Tempo total: " + str(frames / 60) + " segundos");
+    print("Frames renderizados: " + str(frames));
+    
+    CloseWindow();
+    print("🚪 Janela fechada");
+    
+} else {
+    print("❌ Erro ao criar janela do jogo");
+}
+
+print("");
+print("🏆 Obrigado por jogar Waterfall Adventure!");

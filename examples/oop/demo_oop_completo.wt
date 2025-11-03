@@ -1,0 +1,148 @@
+print("🏗️ === DEMONSTRAÇÃO COMPLETA DE OOP ===");
+print("Testando todos os recursos de orientação a objetos");
+print("");
+
+// === CLASSE BÁSICA COM PROPRIEDADES ===
+class Produto {
+    constructor(nome, preco) {
+        this.nome = nome;
+        this.preco = preco;
+        this.vendido = false;
+    }
+    
+    met vender() {
+        this.vendido = true;
+        return this.nome + " foi vendido por R$ " + this.preco;
+    }
+    
+    met getInfo() {
+        let status = this.vendido ? "VENDIDO" : "DISPONÍVEL";
+        return this.nome + " - R$ " + this.preco + " (" + status + ")";
+    }
+}
+
+print("✅ Testando classe básica:");
+let produto1 = new Produto("Notebook", 2500);
+print("- " + produto1.getInfo());
+print("- " + produto1.vender());
+print("- " + produto1.getInfo());
+print("");
+
+// === HERANÇA SIMPLES ===
+class ProdutoComDesconto extends Produto {
+    constructor(nome, preco, desconto) {
+        super(nome, preco);
+        this.desconto = desconto;
+    }
+    
+    met getPrecoFinal() {
+        return this.preco - (this.preco * this.desconto / 100);
+    }
+    
+    met getInfo() {
+        let info = super.getInfo();
+        return info + " | Desconto: " + this.desconto + "% | Final: R$ " + this.getPrecoFinal();
+    }
+}
+
+print("✅ Testando herança:");
+let produto2 = new ProdutoComDesconto("Mouse", 100, 20);
+print("- " + produto2.getInfo());
+print("");
+
+// === VERIFICAÇÃO DE TIPOS ===
+print("🔍 Testando instanceof:");
+print("- produto1 instanceof Produto: " + (produto1 instanceof Produto));
+print("- produto2 instanceof Produto: " + (produto2 instanceof Produto));
+print("- produto2 instanceof ProdutoComDesconto: " + (produto2 instanceof ProdutoComDesconto));
+print("");
+
+// === PROPRIEDADES ESTÁTICAS ===
+class Loja {
+    static string nome = "Loja Tech";
+    static int totalVendas = 0;
+    
+    constructor(vendedor) {
+        this.vendedor = vendedor;
+    }
+    
+    met registrarVenda(produto) {
+        let resultado = produto.vender();
+        Loja.totalVendas = Loja.totalVendas + 1;
+        return "Vendedor " + this.vendedor + ": " + resultado;
+    }
+    
+    static met getTotalVendas() {
+        return "Total de vendas da " + Loja.nome + ": " + Loja.totalVendas;
+    }
+}
+
+print("✅ Testando membros estáticos:");
+let loja1 = new Loja("João");
+let loja2 = new Loja("Maria");
+
+let produto3 = new Produto("Teclado", 150);
+let produto4 = new Produto("Monitor", 800);
+
+print("- " + loja1.registrarVenda(produto3));
+print("- " + loja2.registrarVenda(produto4));
+print("- " + Loja.getTotalVendas());
+print("");
+
+// === SISTEMA MAIS COMPLEXO ===
+class ContaBancaria {
+    constructor(titular, saldoInicial) {
+        this.titular = titular;
+        this.saldo = saldoInicial;
+        this.historico = [];
+    }
+    
+    met depositar(valor) {
+        this.saldo = this.saldo + valor;
+        this.historico.push("Depósito: +" + valor);
+        return "Depósito realizado. Saldo atual: R$ " + this.saldo;
+    }
+    
+    met sacar(valor) {
+        if (this.saldo >= valor) {
+            this.saldo = this.saldo - valor;
+            this.historico.push("Saque: -" + valor);
+            return "Saque realizado. Saldo atual: R$ " + this.saldo;
+        } else {
+            return "Saldo insuficiente. Saldo atual: R$ " + this.saldo;
+        }
+    }
+    
+    met extrato() {
+        print("=== EXTRATO DE " + this.titular + " ===");
+        foreach (operacao in this.historico) {
+            print("- " + operacao);
+        }
+        print("Saldo atual: R$ " + this.saldo);
+    }
+}
+
+class ContaPoupanca extends ContaBancaria {
+    constructor(titular, saldoInicial, rendimento) {
+        super(titular, saldoInicial);
+        this.rendimento = rendimento;
+    }
+    
+    met aplicarRendimento() {
+        let juros = this.saldo * this.rendimento / 100;
+        this.saldo = this.saldo + juros;
+        this.historico.push("Rendimento: +" + juros);
+        return "Rendimento aplicado: R$ " + juros + ". Novo saldo: R$ " + this.saldo;
+    }
+}
+
+print("✅ Testando sistema bancário:");
+let conta = new ContaPoupanca("Carlos Silva", 1000, 1.5);
+print("- " + conta.depositar(500));
+print("- " + conta.sacar(200));
+print("- " + conta.aplicarRendimento());
+conta.extrato();
+print("");
+
+print("🎉 Todas as funcionalidades de OOP testadas com sucesso!");
+print("🏆 Waterfall agora possui orientação a objetos completa!");

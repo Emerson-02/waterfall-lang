@@ -1,0 +1,19 @@
+print("🏗️ === DEMONSTRAÇÃO OOP BÁSICA ===");
+
+class Produto {
+    constructor(nome, preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+    
+    met getInfo() {
+        return this.nome + " custa R$ " + this.preco;
+    }
+}
+
+print("✅ Criando produto:");
+let produto = new Produto("Notebook", 2500);
+print(produto.getInfo());
+
+print("");
+print("🎉 OOP básico funcionando!");
